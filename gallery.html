@@ -206,15 +206,15 @@
         </div>
 
         <div class="gallery-filters" role="group" aria-label="Gallery category filter">
-          <button type="button" class="filter-btn active" onclick="filterGallery('all', this)">All (132)</button>
-          <button type="button" class="filter-btn" onclick="filterGallery('personal', this)">Personal (16)</button>
-          <button type="button" class="filter-btn" onclick="filterGallery('family', this)">Family (30)</button>
-          <button type="button" class="filter-btn" onclick="filterGallery('friends', this)">Friends (18)</button>
-          <button type="button" class="filter-btn" onclick="filterGallery('diploma', this)">Diploma Friends (25)</button>
-          <button type="button" class="filter-btn" onclick="filterGallery('work', this)">Work (6)</button>
-          <button type="button" class="filter-btn" onclick="filterGallery('internship', this)">Internship (14)</button>
-          <button type="button" class="filter-btn" onclick="filterGallery('srm', this)">SRM (12)</button>
-          <button type="button" class="filter-btn" onclick="filterGallery('community', this)">Community &amp; SULAM (11)</button>
+          <button type="button" class="filter-btn active" onclick="filterGallery('all', this)">All (100)</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('personal', this)">Personal (12)</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('family', this)">Family (22)</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('friends', this)">Friends (14)</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('diploma', this)">Diploma Friends (18)</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('work', this)">Work (5)</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('internship', this)">Internship (10)</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('srm', this)">SRM (10)</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('community', this)">Community &amp; SULAM (9)</button>
         </div>
 
         <div class="gallery-grid" id="galleryCardsGrid"></div>
@@ -384,20 +384,24 @@
       function buildGalleryCards() {
         const grid = document.getElementById("galleryCardsGrid");
         if (!grid) return;
+        const MAX_GALLERY_PHOTOS = 100;
         const categories = [
-          { key: "personal", prefix: "personal", count: 16, label: "Personal", caption: "A little moment of mine \u2661" },
-          { key: "family", prefix: "family", count: 30, label: "Family", caption: "My greatest support system \u2661" },
-          { key: "friends", prefix: "friends", count: 18, label: "Friends", caption: "Memories with my friends" },
-          { key: "diploma", prefix: "diploma_friends", count: 25, label: "Diploma Friends", caption: "Diploma memories \u2661" },
-          { key: "work", prefix: "work", count: 6, label: "Work Experience", caption: "Work experience" },
-          { key: "internship", prefix: "internship", count: 14, label: "Internship", caption: "My internship journey" },
-          { key: "srm", prefix: "srm", count: 12, label: "SRM", caption: "Memories with SRM" },
-          { key: "community", prefix: "community", count: 11, label: "Community & SULAM", caption: "Community & Program SULAM" }
+          { key: "personal", prefix: "personal", count: 12, label: "Personal", caption: "A little moment of mine \u2661" },
+          { key: "family", prefix: "family", count: 22, label: "Family", caption: "My greatest support system \u2661" },
+          { key: "friends", prefix: "friends", count: 14, label: "Friends", caption: "Memories with my friends" },
+          { key: "diploma", prefix: "diploma_friends", count: 18, label: "Diploma Friends", caption: "Diploma memories \u2661" },
+          { key: "work", prefix: "work", count: 5, label: "Work Experience", caption: "Work experience" },
+          { key: "internship", prefix: "internship", count: 10, label: "Internship", caption: "My internship journey" },
+          { key: "srm", prefix: "srm", count: 10, label: "SRM", caption: "Memories with SRM" },
+          { key: "community", prefix: "community", count: 9, label: "Community & SULAM", caption: "Community & Program SULAM" }
         ];
         const heights = [380, 440, 410, 470, 395];
         let html = "";
-        categories.forEach((cat) => {
+        let totalRendered = 0;
+        for (const cat of categories) {
           for (let i = 1; i <= cat.count; i++) {
+            if (totalRendered >= MAX_GALLERY_PHOTOS) break;
+            totalRendered++;
             const baseName = cat.prefix + i;
             const filename = "images/" + baseName + ".jpg";
             const altSources = JSON.stringify([
@@ -427,7 +431,8 @@
                 `<div class="gallery-caption">${captionText}</div>` +
               `</div>`;
           }
-        });
+          if (totalRendered >= MAX_GALLERY_PHOTOS) break;
+        }
         grid.innerHTML = html;
       }
       buildGalleryCards();
@@ -476,20 +481,24 @@
   function buildGalleryCards() {
     const grid = document.getElementById("galleryCardsGrid");
     if (!grid) return;
+    const MAX_GALLERY_PHOTOS = 100;
     const categories = [
-      { key: "personal", prefix: "personal", count: 16, label: "Personal", caption: "A little moment of mine \u2661" },
-      { key: "family", prefix: "family", count: 30, label: "Family", caption: "My greatest support system \u2661" },
-      { key: "friends", prefix: "friends", count: 18, label: "Friends", caption: "Memories with my friends" },
-      { key: "diploma", prefix: "diploma_friends", count: 25, label: "Diploma Friends", caption: "Diploma memories \u2661" },
-      { key: "work", prefix: "work", count: 6, label: "Work Experience", caption: "Work experience" },
-      { key: "internship", prefix: "internship", count: 14, label: "Internship", caption: "My internship journey" },
-      { key: "srm", prefix: "srm", count: 12, label: "SRM", caption: "Memories with SRM" },
-      { key: "community", prefix: "community", count: 11, label: "Community & SULAM", caption: "Community & Program SULAM" }
+      { key: "personal", prefix: "personal", count: 12, label: "Personal", caption: "A little moment of mine \u2661" },
+      { key: "family", prefix: "family", count: 22, label: "Family", caption: "My greatest support system \u2661" },
+      { key: "friends", prefix: "friends", count: 14, label: "Friends", caption: "Memories with my friends" },
+      { key: "diploma", prefix: "diploma_friends", count: 18, label: "Diploma Friends", caption: "Diploma memories \u2661" },
+      { key: "work", prefix: "work", count: 5, label: "Work Experience", caption: "Work experience" },
+      { key: "internship", prefix: "internship", count: 10, label: "Internship", caption: "My internship journey" },
+      { key: "srm", prefix: "srm", count: 10, label: "SRM", caption: "Memories with SRM" },
+      { key: "community", prefix: "community", count: 9, label: "Community & SULAM", caption: "Community & Program SULAM" }
     ];
     const heights = [380, 440, 410, 470, 395];
     let html = "";
-    categories.forEach((cat) => {
+    let totalRendered = 0;
+    for (const cat of categories) {
       for (let i = 1; i <= cat.count; i++) {
+        if (totalRendered >= MAX_GALLERY_PHOTOS) break;
+        totalRendered++;
         const baseName = cat.prefix + i;
         const filename = "images/" + baseName + ".jpg";
         const altSources = JSON.stringify([
@@ -519,7 +528,8 @@
             `<div class="gallery-caption">${captionText}</div>` +
           `</div>`;
       }
-    });
+      if (totalRendered >= MAX_GALLERY_PHOTOS) break;
+    }
     grid.innerHTML = html;
   }
   buildGalleryCards();
