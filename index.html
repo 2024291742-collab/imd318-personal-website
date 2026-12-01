@@ -12,6 +12,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
+    /* =====================================================================
+       [KATEGORI A: GLOBAL VARIABLES, THEME & ANIMATIONS]
+       ===================================================================== */
     :root {
       --bg-obsidian: #070709;
       --bg-card: #12100d;
@@ -57,7 +60,6 @@
       overflow-x: hidden;
     }
 
-    /* Gentle, understated float & Home left/right slide-in motion */
     @keyframes floatImageGentle {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-6px); }
@@ -98,27 +100,11 @@
       will-change: transform, opacity;
     }
 
-    .float-img {
-      animation: floatImageGentle 5.8s ease-in-out infinite;
-      will-change: transform;
-    }
+    .float-img { animation: floatImageGentle 5.8s ease-in-out infinite; will-change: transform; }
+    .float-txt { animation: floatTextGentle 4.8s ease-in-out infinite; will-change: transform; }
+    .float-card { animation: floatCardGentle 6.4s ease-in-out infinite; will-change: transform; }
+    .float-section { animation: floatSectionGentle 7.6s ease-in-out infinite; will-change: transform; }
 
-    .float-txt {
-      animation: floatTextGentle 4.8s ease-in-out infinite;
-      will-change: transform;
-    }
-
-    .float-card {
-      animation: floatCardGentle 6.4s ease-in-out infinite;
-      will-change: transform;
-    }
-
-    .float-section {
-      animation: floatSectionGentle 7.6s ease-in-out infinite;
-      will-change: transform;
-    }
-
-    /* Smooth upward lift on hover, focus, and active click across interactive controls */
     .btn-gold-primary,
     .btn-dark-secondary,
     .social-icon-btn,
@@ -126,30 +112,19 @@
     .utility-btn,
     .filter-btn,
     .nav-page-link,
-    .mobile-nav-pill,
-    .nav-link-pill {
+    .mobile-nav-pill {
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease, background-color 0.24s ease, color 0.24s ease, filter 0.24s ease;
       will-change: transform;
     }
 
-    .btn-gold-primary:hover,
-    .btn-gold-primary:focus-visible,
-    .btn-gold-primary.is-clicked {
+    .btn-gold-primary:hover, .btn-gold-primary:focus-visible {
       transform: translateY(-3px);
       filter: brightness(1.05);
       box-shadow: 0 16px 36px -8px rgba(229, 190, 123, 0.5);
     }
 
-    .btn-gold-primary:active {
-      transform: translateY(-5px) scale(0.985);
-    }
-
-    .btn-dark-secondary:hover,
-    .btn-dark-secondary:focus-visible,
-    .btn-dark-secondary.is-clicked,
-    .social-icon-btn:hover,
-    .social-icon-btn:focus-visible,
-    .social-icon-btn.is-clicked {
+    .btn-dark-secondary:hover, .btn-dark-secondary:focus-visible,
+    .social-icon-btn:hover, .social-icon-btn:focus-visible {
       transform: translateY(-3px);
       border-color: var(--gold-primary);
       color: var(--gold-highlight);
@@ -157,75 +132,36 @@
       box-shadow: 0 10px 24px -8px rgba(229, 190, 123, 0.28);
     }
 
-    .btn-dark-secondary:active,
-    .social-icon-btn:active {
-      transform: translateY(-5px) scale(0.985);
-    }
-
-    .status-pill-btn:hover,
-    .status-pill-btn:focus-visible,
-    .status-pill-btn.is-clicked {
+    .status-pill-btn:hover, .status-pill-btn:focus-visible {
       transform: translateY(-3px);
       box-shadow: 0 10px 24px rgba(246, 243, 236, 0.24);
     }
 
-    .status-pill-btn:active {
-      transform: translateY(-4px) scale(0.985);
-    }
-
-    .utility-btn:hover,
-    .utility-btn:focus-visible,
-    .utility-btn.is-clicked,
-    .filter-btn:hover,
-    .filter-btn:focus-visible,
-    .filter-btn.is-clicked,
-    .mobile-nav-pill:hover,
-    .mobile-nav-pill:focus-visible,
-    .mobile-nav-pill.is-clicked,
-    .nav-link-pill:hover,
-    .nav-link-pill:focus-visible,
-    .nav-link-pill.is-clicked {
+    .utility-btn:hover, .utility-btn:focus-visible,
+    .filter-btn:hover, .filter-btn:focus-visible,
+    .mobile-nav-pill:hover, .mobile-nav-pill:focus-visible,
+    .nav-page-link:hover, .nav-page-link:focus-visible {
       transform: translateY(-3px);
     }
 
-    .utility-btn:active,
-    .filter-btn:active,
-    .mobile-nav-pill:active,
-    .nav-link-pill:active {
-      transform: translateY(-4px) scale(0.985);
-    }
-
-    .nav-page-link:hover,
-    .nav-page-link:focus-visible,
-    .nav-page-link.is-clicked {
-      transform: translateY(-3px);
-    }
-
-    .nav-page-link:active {
-      transform: translateY(-4px) scale(0.985);
-    }
-
-    .gold-card,
-    .family-frames-card,
-    .family-member-card,
-    .gallery-card {
+    .gold-card, .family-frames-card, .family-member-card, .gallery-card {
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
     }
 
-    .gold-card:hover,
-    .family-frames-card:hover,
-    .family-member-card:hover,
-    .gallery-card:hover {
+    .gold-card:hover, .family-frames-card:hover, .family-member-card:hover, .gallery-card:hover {
       transform: translateY(-4px);
       border-color: var(--border-gold-strong);
       box-shadow: 0 28px 60px -16px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(229, 190, 123, 0.14);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .float-img, .float-txt, .float-card, .float-section, .moving-ticker-track, #section-home.home-slide-in .home-col-left, #section-home.home-slide-in .home-col-right {
+      .float-img, .float-txt, .float-card, .float-section, .moving-ticker-track,
+      #section-home.home-slide-in .home-col-left, #section-home.home-slide-in .home-col-right {
         animation: none !important;
       }
-      .btn-gold-primary, .btn-dark-secondary, .social-icon-btn, .status-pill-btn, .utility-btn, .filter-btn, .nav-page-link, .mobile-nav-pill, .nav-link-pill, .gold-card, .family-frames-card, .family-member-card, .gallery-card {
+      .btn-gold-primary, .btn-dark-secondary, .social-icon-btn, .status-pill-btn,
+      .utility-btn, .filter-btn, .nav-page-link, .mobile-nav-pill,
+      .gold-card, .family-frames-card, .family-member-card, .gallery-card {
         transition: none !important;
       }
     }
@@ -259,13 +195,10 @@
     .text-gold-italic { font-family: var(--font-serif); font-style: italic; color: var(--gold-primary); }
     .eyebrow-label { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
 
-    .moving-ticker-wrap {
-      max-width: 1160px;
-      width: 100%;
-      margin: 8px auto 0;
-      padding: 0 20px;
-    }
-
+    /* =====================================================================
+       [KATEGORI B: TOP BAR, NAVIGATION & TICKER STYLES]
+       ===================================================================== */
+    .moving-ticker-wrap { max-width: 1160px; width: 100%; margin: 8px auto 0; padding: 0 20px; }
     .moving-ticker-bar {
       overflow: hidden;
       white-space: nowrap;
@@ -288,10 +221,7 @@
       will-change: transform;
     }
 
-    .moving-ticker-bar:hover .moving-ticker-track {
-      animation-play-state: paused;
-    }
-
+    .moving-ticker-bar:hover .moving-ticker-track { animation-play-state: paused; }
     @keyframes tickerSlide {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -386,7 +316,6 @@
       font-weight: 500;
       padding: 6px 4px;
       cursor: pointer;
-      transition: color 0.24s ease, transform 0.24s ease;
     }
 
     .nav-page-link:hover, .nav-page-link.is-active { color: var(--text-primary); }
@@ -451,6 +380,9 @@
       font-weight: 700;
     }
 
+    /* =====================================================================
+       [KATEGORI C: SECTION LAYOUT, CARDS, TABLES & BUTTON STYLES]
+       ===================================================================== */
     .main-container { max-width: 1160px; width: 100%; margin: 0 auto; padding: 20px 20px 44px; flex: 1; }
 
     .page-section {
@@ -475,42 +407,6 @@
     .section-header-block { margin-bottom: 24px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle); }
     .section-title-serif { font-family: var(--font-serif); font-size: clamp(2.1rem, 4.5vw, 3.2rem); font-weight: 400; line-height: 1.08; margin: 6px 0 10px; }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 36px;
-      align-items: center;
-      padding: 12px 0 24px;
-    }
-
-    @media (min-width: 960px) {
-      .hero-grid { grid-template-columns: 1.22fr 0.78fr; gap: 48px; }
-    }
-
-    .availability-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      background: rgba(20, 17, 13, 0.92);
-      border: 1px solid var(--border-gold);
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      margin-bottom: 16px;
-    }
-
-    .hero-h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(2.65rem, 6vw, 4.45rem);
-      font-weight: 400;
-      line-height: 1.04;
-      margin: 0 0 16px;
-    }
-
-    .hero-subcopy { font-size: 1rem; color: var(--text-secondary); max-width: 560px; margin: 0 0 22px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 20px; }
-
     .btn-gold-primary {
       display: inline-flex;
       align-items: center;
@@ -525,10 +421,7 @@
       text-decoration: none;
       cursor: pointer;
       box-shadow: var(--shadow-gold);
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, filter 0.26s ease;
     }
-
-    .btn-gold-primary:hover { transform: translateY(-2px); filter: brightness(1.05); }
 
     .btn-dark-secondary {
       display: inline-flex;
@@ -542,10 +435,7 @@
       font-size: 0.875rem;
       text-decoration: none;
       cursor: pointer;
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, background-color 0.26s ease, color 0.26s ease;
     }
-
-    .btn-dark-secondary:hover { transform: translateY(-2px); border-color: var(--gold-primary); color: var(--gold-highlight); }
 
     .social-icon-btn {
       display: inline-flex;
@@ -558,38 +448,53 @@
       color: var(--gold-primary);
       border: 1px solid var(--border-gold);
       text-decoration: none;
-      transition: transform 0.24s ease, border-color 0.24s ease, color 0.24s ease, background-color 0.24s ease;
     }
 
-    .social-icon-btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold-primary);
-      color: var(--gold-highlight);
-      background: rgba(229, 190, 123, 0.14);
-    }
+    .social-icon-btn svg { width: 18px; height: 18px; display: block; }
 
-    .social-icon-btn svg {
-      width: 18px;
-      height: 18px;
-      display: block;
-    }
+    .gold-card { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-card); width: 100%; min-width: 0; }
+    .card-header-icon { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .header-glyph { color: var(--gold-primary); font-size: 1.05rem; line-height: 1; }
+    .status-badge-gold { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; color: var(--gold-highlight); background: rgba(229, 190, 123, 0.14); border: 1px solid rgba(229, 190, 123, 0.38); }
 
-    .hero-mini-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
+    ul.gold-bullets { list-style: none; padding-left: 0; margin: 10px 0 0; }
+    ul.gold-bullets li { position: relative; padding-left: 20px; margin-bottom: 8px; color: var(--text-secondary); font-size: 0.92rem; }
+    ul.gold-bullets li::before { content: "◆"; position: absolute; left: 0; top: 1px; font-size: 0.7rem; color: var(--gold-primary); }
+
+    ol.gold-numbered { padding-left: 20px; margin: 10px 0 14px; color: var(--text-secondary); font-size: 0.9rem; }
+    ol.gold-numbered li { margin-bottom: 6px; }
+
+    .table-wrap { width: 100%; overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border-gold); background: #0c0b09; }
+    table.imd-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; text-align: left; }
+    table.imd-table th { background: rgba(229, 190, 123, 0.12); color: var(--gold-highlight); font-weight: 600; padding: 12px 14px; border-bottom: 1px solid var(--border-gold); }
+    table.imd-table td { padding: 12px 14px; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); }
+    table.imd-table tr:last-child td { border-bottom: none; }
+
+    /* =====================================================================
+       [KATEGORI D: HOME & BIODATA SPECIFIC STYLES]
+       ===================================================================== */
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; padding: 12px 0 24px; }
+    @media (min-width: 960px) { .hero-grid { grid-template-columns: 1.22fr 0.78fr; gap: 48px; } }
+
+    .availability-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(20, 17, 13, 0.92);
+      border: 1px solid var(--border-gold);
       font-size: 0.78rem;
       color: var(--text-secondary);
-      margin-top: 8px;
+      margin-bottom: 16px;
     }
 
-    .portrait-stage {
-      position: relative;
-      max-width: 420px;
-      margin: 0 auto;
-      padding-bottom: 42px;
-    }
+    .hero-h1 { font-family: var(--font-serif); font-size: clamp(2.65rem, 6vw, 4.45rem); font-weight: 400; line-height: 1.04; margin: 0 0 16px; }
+    .hero-subcopy { font-size: 1rem; color: var(--text-secondary); max-width: 560px; margin: 0 0 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 20px; }
+    .hero-mini-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.78rem; color: var(--text-secondary); margin-top: 8px; }
 
+    .portrait-stage { position: relative; max-width: 420px; margin: 0 auto; padding-bottom: 42px; }
     .portrait-outer-border {
       border-radius: var(--radius-xl);
       padding: 1px;
@@ -641,13 +546,9 @@
     }
     .avatar-chip:first-child { margin-left: 0; }
 
-    .gold-card { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-card); width: 100%; min-width: 0; }
-
     .biodata-dashboard-grid { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
     @media (min-width: 920px) { .biodata-dashboard-grid { grid-template-columns: 1.05fr 0.95fr; } }
     .biodata-col-stack { display: flex; flex-direction: column; gap: 20px; }
-    .card-header-icon { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .header-glyph { color: var(--gold-primary); font-size: 1.05rem; line-height: 1; }
 
     .profile-summary-split { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: stretch; }
     @media (min-width: 580px) { .profile-summary-split { grid-template-columns: 154px 1fr; align-items: center; } }
@@ -681,6 +582,9 @@
     .lang-pill-box { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius-md); background: rgba(12, 11, 9, 0.8); border: 1px solid var(--border-subtle); }
     .lang-code-badge { padding: 5px 9px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; color: var(--gold-highlight); background: rgba(229, 190, 123, 0.14); border: 1px solid var(--border-gold); }
 
+    /* =====================================================================
+       [KATEGORI E: EXPERIENCE, EDUCATION, FAMILY & GALLERY STYLES]
+       ===================================================================== */
     .exp-grid-2x2 { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: stretch; }
     @media (min-width: 780px) { .exp-grid-2x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .cards-grid-3 { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: stretch; }
@@ -697,33 +601,13 @@
       cursor: pointer;
     }
 
-    .status-badge-gold { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; color: var(--gold-highlight); background: rgba(229, 190, 123, 0.14); border: 1px solid rgba(229, 190, 123, 0.38); }
-
-    ul.gold-bullets { list-style: none; padding-left: 0; margin: 10px 0 0; }
-    ul.gold-bullets li { position: relative; padding-left: 20px; margin-bottom: 8px; color: var(--text-secondary); font-size: 0.92rem; }
-    ul.gold-bullets li::before { content: "◆"; position: absolute; left: 0; top: 1px; font-size: 0.7rem; color: var(--gold-primary); }
-
-    ol.gold-numbered { padding-left: 20px; margin: 10px 0 14px; color: var(--text-secondary); font-size: 0.9rem; }
-    ol.gold-numbered li { margin-bottom: 6px; }
-
-    .table-wrap { width: 100%; overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border-gold); background: #0c0b09; }
-    table.imd-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; text-align: left; }
-    table.imd-table th { background: rgba(229, 190, 123, 0.12); color: var(--gold-highlight); font-weight: 600; padding: 12px 14px; border-bottom: 1px solid var(--border-gold); }
-    table.imd-table td { padding: 12px 14px; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); }
-    table.imd-table tr:last-child td { border-bottom: none; }
-
     .family-frames-card { background: rgba(18, 15, 11, 0.94); border: 1px solid var(--border-gold); border-radius: var(--radius-xl); padding: 24px 20px 20px; box-shadow: var(--shadow-card); margin-bottom: 24px; width: 100%; }
     .family-frames-stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px; width: 100%; }
     .canva-photo-box { width: 100%; max-width: 720px; margin: 0 auto; cursor: pointer; }
     .canva-photo-box img { width: 100%; height: auto; max-height: 440px; object-fit: cover; object-position: center; display: block; border-radius: var(--radius-md); }
     .family-showcase-caption { text-align: center; margin-top: 14px; font-family: var(--font-serif); font-style: italic; font-size: 1.05rem; color: var(--text-secondary); }
 
-    .family-members-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
+    .family-members-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 20px; }
     @media (min-width: 640px) { .family-members-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (min-width: 960px) { .family-members-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
@@ -735,6 +619,7 @@
       display: flex;
       flex-direction: column;
     }
+
     .family-member-card img {
       width: 100%;
       aspect-ratio: 3 / 4;
@@ -753,32 +638,17 @@
     .gallery-grid { columns: 3; column-gap: 20px; margin-bottom: 24px; }
     .gallery-card { display: inline-block; width: 100%; margin-bottom: 20px; background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: var(--radius-lg); overflow: hidden; break-inside: avoid; box-shadow: var(--shadow-card); }
     .gallery-card img { width: 100%; display: block; height: auto; cursor: pointer; }
-    .gallery-video-wrap { position: relative; background: #090806; border-bottom: 1px solid var(--border-subtle); }
-    .gallery-video-player { width: 100%; max-height: 360px; display: block; background: #060504; }
-    .gallery-video-filename-badge {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--gold-highlight);
-      background: rgba(229, 190, 123, 0.14);
-      border: 1px solid var(--border-gold);
-    }
-    .gallery-video-fallback {
-      padding: 10px 14px;
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      background: rgba(229, 190, 123, 0.08);
-      border-top: 1px dashed var(--border-gold);
-    }
+    .gallery-card video { width: 100%; max-height: 360px; display: block; background: #060504; }
     .gallery-caption { padding: 13px 15px; text-align: center; color: var(--gold-highlight); font-size: 0.82rem; background: rgba(12, 10, 8, 0.92); border-top: 1px solid var(--border-subtle); }
+    .gallery-filename-note { display: block; margin-top: 4px; font-size: 0.7rem; color: var(--text-muted); }
     .gallery-card.hidden { display: none; }
 
     @media (max-width: 900px) { .gallery-grid { columns: 2; } }
     @media (max-width: 600px) { .gallery-grid { columns: 1; } }
 
+    /* =====================================================================
+       [KATEGORI F: LIGHTBOX, FOOTER & MODAL STYLES]
+       ===================================================================== */
     #gallery-lightbox { display: none; position: fixed; z-index: 99999; inset: 0; background: rgba(4, 4, 6, 0.95); align-items: center; justify-content: center; padding: 28px; cursor: pointer; }
     #gallery-lightbox.show { display: flex; }
     #lightbox-image { max-width: 90%; max-height: 84vh; object-fit: contain; border: 1px solid var(--border-gold-strong); border-radius: var(--radius-md); }
@@ -805,8 +675,10 @@
   </audio>
 
   <div class="site-shell">
+    <!-- ===================================================================
+         [KATEGORI HEADER & NAVIGATION]
+         =================================================================== -->
     <div>
-      <!-- Top Accessibility & Live Clock Bar -->
       <div class="top-utility-strip">
         <div class="utility-pill">
           <span class="live-dot"></span>
@@ -817,7 +689,6 @@
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-          <button type="button" id="viewAllSectionsBtn" class="utility-btn" onclick="toggleAllSectionsView()">Show All Sections</button>
           <button type="button" id="contrastToggleBtn" class="utility-btn" onclick="toggleHighContrast()">High Contrast</button>
           <button type="button" class="utility-btn" onclick="adjustFontSize(-0.06)">A-</button>
           <button type="button" class="utility-btn" onclick="adjustFontSize(0.06)">A+</button>
@@ -825,7 +696,6 @@
         </div>
       </div>
 
-      <!-- Main Navigation Pill -->
       <header class="header-wrap">
         <nav class="pill-nav" aria-label="Main Personal Website Navigation">
           <a href="#section-home" class="brand-link" data-section="section-home" onclick="return switchSection('section-home', event)">
@@ -861,7 +731,6 @@
         </div>
       </header>
 
-      <!-- Moving Highlights Strip -->
       <div class="moving-ticker-wrap" aria-label="Highlights ticker">
         <div class="moving-ticker-bar">
           <div class="moving-ticker-track">
@@ -879,7 +748,9 @@
     </div>
 
     <main id="mainContent" class="main-container">
-      <!-- ==================== 00. HOME ==================== -->
+      <!-- =================================================================
+           [KATEGORI 00: HOME]
+           ================================================================= -->
       <section id="section-home" class="page-section is-active-section float-section" aria-labelledby="homeHeading">
         <div class="hero-grid">
           <div class="home-col-left">
@@ -911,7 +782,6 @@
                 <span>&#9993; Contact Me</span>
               </button>
 
-              <!-- Instagram Icon -->
               <a
                 href="https://www.instagram.com/nrkrnnisa?cnvx=dDZ1a3ppZGY2ZzBv&utm_source=qr"
                 target="_blank"
@@ -927,7 +797,6 @@
                 </svg>
               </a>
 
-              <!-- TikTok Icon -->
               <a
                 href="https://www.tiktok.com/@nrkrnnisa?_r=1&_t=ZS-9BrRKAA39wy"
                 target="_blank"
@@ -964,7 +833,7 @@
                   <img
                     id="heroPortraitImg"
                     src="images/nisa-portrait.jpg"
-                    data-fallbacks='["image/nisa-portrait.jpg","images/nisa-portrait.png","images/nisa-portrait.jpeg"]'
+                    onclick="openLightbox(this)"
                     onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='800' viewBox='0 0 640 800'%3E%3Crect width='640' height='800' fill='%2318130c'/%3E%3Ctext x='320' y='380' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='48' font-style='italic'%3ENK%3C/text%3E%3Ctext x='320' y='430' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='15'%3Eimages/nisa-portrait.jpg%3C/text%3E%3C/svg%3E&quot;)"
                     alt="Portrait of Nur Khairunnisa Binti Nasir"
                   />
@@ -998,7 +867,9 @@
         </div>
       </section>
 
-      <!-- ==================== 01. BIODATA ==================== -->
+      <!-- =================================================================
+           [KATEGORI 01: BIODATA]
+           ================================================================= -->
       <section id="section-biodata" class="page-section float-section" aria-labelledby="biodataHeading">
         <div class="section-header-block">
           <div class="eyebrow-label">01 &bull; PERSONAL PROFILE &amp; RESUME OVERVIEW</div>
@@ -1022,7 +893,7 @@
                 <div class="passport-portrait-frame float-img">
                   <img
                     src="images/biodata-nisa.jpg"
-                    data-fallbacks='["images/biodata-profile.jpg","images/personal1.jpg","image/personal1.jpg","images/biodata-nisa.png"]'
+                    onclick="openLightbox(this)"
                     onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='390' viewBox='0 0 300 390'%3E%3Crect width='300' height='390' fill='%2318130c'/%3E%3Ctext x='150' y='190' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='32' font-style='italic'%3EBiodata%3C/text%3E%3Ctext x='150' y='222' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='11'%3Eimages/biodata-nisa.jpg%3C/text%3E%3C/svg%3E&quot;)"
                     alt="Nur Khairunnisa Binti Nasir Biodata Portrait"
                   />
@@ -1195,7 +1066,9 @@
         </div>
       </section>
 
-      <!-- ==================== 02. EXPERIENCE ==================== -->
+      <!-- =================================================================
+           [KATEGORI 02: EXPERIENCE]
+           ================================================================= -->
       <section id="section-experience" class="page-section float-section" aria-labelledby="experienceHeading">
         <div class="section-header-block">
           <div class="eyebrow-label">02 &bull; WORK HISTORY, LEADERSHIP &amp; INDUSTRIAL TRAINING</div>
@@ -1210,11 +1083,10 @@
         <div id="experienceCardsGrid" class="exp-grid-2x2" style="margin-bottom:24px;">
           <article class="gold-card float-card">
             <img
-              src="images/work1.jpg"
-              data-fallbacks='["images/work2.jpg","images/work3.jpg","image/work1.jpg"]'
+              src="images/exp-mycocoanut.jpg"
               alt="Service Crew at My Cocoanut, Paradigm Mall JB"
               onclick="openLightbox(this)"
-              onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='320' viewBox='0 0 640 320'%3E%3Crect width='640' height='320' fill='%2318130c'/%3E%3Ctext x='320' y='150' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='24' font-style='italic'%3EService Crew &bull; My Cocoanut%3C/text%3E%3Ctext x='320' y='182' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='13'%3Eimages/work1.jpg%3C/text%3E%3C/svg%3E&quot;)"
+              onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='320' viewBox='0 0 640 320'%3E%3Crect width='640' height='320' fill='%2318130c'/%3E%3Ctext x='320' y='150' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='24' font-style='italic'%3EService Crew &bull; My Cocoanut%3C/text%3E%3Ctext x='320' y='182' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='13'%3Eimages/exp-mycocoanut.jpg%3C/text%3E%3C/svg%3E&quot;)"
               class="exp-photo-banner float-img"
             />
             <div class="eyebrow-label" style="color:var(--gold-primary);">WORK EXPERIENCE &bull; FOOD &amp; BEVERAGE</div>
@@ -1230,11 +1102,10 @@
 
           <article class="gold-card float-card">
             <img
-              src="images/work2.jpg"
-              data-fallbacks='["images/work3.jpg","images/work1.jpg","image/work2.jpg"]'
+              src="images/exp-angsana.jpg"
               alt="Retail Assistant at Angsana Mall JB"
               onclick="openLightbox(this)"
-              onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='320' viewBox='0 0 640 320'%3E%3Crect width='640' height='320' fill='%2318130c'/%3E%3Ctext x='320' y='150' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='24' font-style='italic'%3ERetail Assistant &bull; Angsana Mall JB%3C/text%3E%3Ctext x='320' y='182' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='13'%3Eimages/work2.jpg%3C/text%3E%3C/svg%3E&quot;)"
+              onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='320' viewBox='0 0 640 320'%3E%3Crect width='640' height='320' fill='%2318130c'/%3E%3Ctext x='320' y='150' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='24' font-style='italic'%3ERetail Assistant &bull; Angsana Mall JB%3C/text%3E%3Ctext x='320' y='182' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='13'%3Eimages/exp-angsana.jpg%3C/text%3E%3C/svg%3E&quot;)"
               class="exp-photo-banner float-img"
             />
             <div class="eyebrow-label" style="color:var(--gold-primary);">WORK EXPERIENCE &bull; RETAIL OPERATIONS</div>
@@ -1249,11 +1120,10 @@
 
           <article class="gold-card float-card">
             <img
-              src="images/srm1.jpg"
-              data-fallbacks='["images/srm2.jpg","image/srm1.jpg"]'
+              src="images/exp-srm.jpg"
               alt="Sekretariat Rakan Muda Exco at UiTM Segamat"
               onclick="openLightbox(this)"
-              onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='320' viewBox='0 0 640 320'%3E%3Crect width='640' height='320' fill='%2318130c'/%3E%3Ctext x='320' y='150' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='24' font-style='italic'%3ESekretariat Rakan Muda &bull; Exco%3C/text%3E%3Ctext x='320' y='182' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='13'%3Eimages/srm1.jpg%3C/text%3E%3C/svg%3E&quot;)"
+              onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='320' viewBox='0 0 640 320'%3E%3Crect width='640' height='320' fill='%2318130c'/%3E%3Ctext x='320' y='150' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='24' font-style='italic'%3ESekretariat Rakan Muda &bull; Exco%3C/text%3E%3Ctext x='320' y='182' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='13'%3Eimages/exp-srm.jpg%3C/text%3E%3C/svg%3E&quot;)"
               class="exp-photo-banner float-img"
             />
             <div class="eyebrow-label" style="color:var(--gold-primary);">EXTRACURRICULAR &bull; 2024 &ndash; 2025</div>
@@ -1267,11 +1137,10 @@
 
           <article class="gold-card float-card">
             <img
-              src="images/community1.jpg"
-              data-fallbacks='["images/community2.jpg","image/community1.jpg"]'
+              src="images/exp-community.jpg"
               alt="Community Service and Outreach Initiatives"
               onclick="openLightbox(this)"
-              onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='320' viewBox='0 0 640 320'%3E%3Crect width='640' height='320' fill='%2318130c'/%3E%3Ctext x='320' y='150' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='24' font-style='italic'%3ECommunity Service%3C/text%3E%3Ctext x='320' y='182' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='13'%3Eimages/community1.jpg%3C/text%3E%3C/svg%3E&quot;)"
+              onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='320' viewBox='0 0 640 320'%3E%3Crect width='640' height='320' fill='%2318130c'/%3E%3Ctext x='320' y='150' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='24' font-style='italic'%3ECommunity Service%3C/text%3E%3Ctext x='320' y='182' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='13'%3Eimages/exp-community.jpg%3C/text%3E%3C/svg%3E&quot;)"
               class="exp-photo-banner float-img"
             />
             <div class="eyebrow-label" style="color:var(--gold-primary);">EXTRACURRICULAR &bull; VOLUNTEERISM</div>
@@ -1286,11 +1155,10 @@
 
           <article class="gold-card float-card" style="grid-column: 1 / -1;">
             <img
-              src="images/internship1.jpg"
-              data-fallbacks='["images/internship2.jpg","image/internship1.jpg"]'
+              src="images/exp-nmuc.jpg"
               alt="Industrial Training at Netherlands Maritime University College (NMUC)"
               onclick="openLightbox(this)"
-              onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='320' viewBox='0 0 1000 320'%3E%3Crect width='1000' height='320' fill='%2318130c'/%3E%3Ctext x='500' y='150' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='26' font-style='italic'%3EIndustrial Training &bull; NMUC Johor Bahru%3C/text%3E%3Ctext x='500' y='184' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='14'%3Eimages/internship1.jpg%3C/text%3E%3C/svg%3E&quot;)"
+              onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='320' viewBox='0 0 1000 320'%3E%3Crect width='1000' height='320' fill='%2318130c'/%3E%3Ctext x='500' y='150' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='26' font-style='italic'%3EIndustrial Training &bull; NMUC Johor Bahru%3C/text%3E%3Ctext x='500' y='184' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='14'%3Eimages/exp-nmuc.jpg%3C/text%3E%3C/svg%3E&quot;)"
               class="exp-photo-banner float-img"
               style="height:210px;"
             />
@@ -1363,7 +1231,9 @@
         </div>
       </section>
 
-      <!-- ==================== 03. EDUCATION ==================== -->
+      <!-- =================================================================
+           [KATEGORI 03: EDUCATION]
+           ================================================================= -->
       <section id="section-education" class="page-section float-section" aria-labelledby="educationHeading">
         <div class="section-header-block">
           <div class="eyebrow-label">03 &bull; ACADEMIC JOURNEY &amp; QUALIFICATIONS</div>
@@ -1376,11 +1246,9 @@
         </div>
 
         <div id="educationCardsGrid" class="cards-grid-3" style="margin-bottom:24px;">
-          <!-- 1. Diploma UiTM Segamat -->
           <article class="gold-card float-card" style="padding:0; overflow:hidden; display:flex; flex-direction:column;">
             <img
               src="images/edu-diploma.jpg"
-              data-fallbacks='["image/edu-diploma.jpg","images/edu-diploma.png","image/edu-diploma.jpeg"]'
               alt="Diploma in Information Management at UiTM Segamat"
               onclick="openLightbox(this)"
               onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%2318130c'/%3E%3Ctext x='320' y='175' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='26' font-style='italic'%3EDiploma &bull; UiTM Segamat%3C/text%3E%3Ctext x='320' y='208' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='14'%3Eimages/edu-diploma.jpg%3C/text%3E%3C/svg%3E&quot;)"
@@ -1408,11 +1276,9 @@
             </div>
           </article>
 
-          <!-- 2. SPM SMK Dato' Usman Awang -->
           <article class="gold-card float-card" style="padding:0; overflow:hidden; display:flex; flex-direction:column;">
             <img
               src="images/edu-spm.jpg"
-              data-fallbacks='["image/edu-spm.jpg","images/edu-spm.png","image/edu-spm.jpeg"]'
               alt="Sijil Pelajaran Malaysia at SMK Dato' Usman Awang"
               onclick="openLightbox(this)"
               onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%2318130c'/%3E%3Ctext x='320' y='175' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='26' font-style='italic'%3ESPM &bull; SMK Dato' Usman Awang%3C/text%3E%3Ctext x='320' y='208' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='14'%3Eimages/edu-spm.jpg%3C/text%3E%3C/svg%3E&quot;)"
@@ -1440,11 +1306,9 @@
             </div>
           </article>
 
-          <!-- 3. UPSR SK Kampong Pasir -->
           <article class="gold-card float-card" style="padding:0; overflow:hidden; display:flex; flex-direction:column;">
             <img
               src="images/edu-upsr.jpg"
-              data-fallbacks='["image/edu-upsr.jpg","images/edu-upsr.png","image/edu-upsr.jpeg"]'
               alt="Ujian Pencapaian Sekolah Rendah at SK Kampong Pasir"
               onclick="openLightbox(this)"
               onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%2318130c'/%3E%3Ctext x='320' y='175' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='26' font-style='italic'%3EUPSR &bull; SK Kampong Pasir%3C/text%3E%3Ctext x='320' y='208' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='14'%3Eimages/edu-upsr.jpg%3C/text%3E%3C/svg%3E&quot;)"
@@ -1472,11 +1336,9 @@
             </div>
           </article>
 
-          <!-- 4. Pendidikan Sekolah Agama Dato' Omar Yusuf -->
           <article class="gold-card float-card" style="padding:0; overflow:hidden; display:flex; flex-direction:column;">
             <img
               src="images/edu-agama.jpg"
-              data-fallbacks='["image/edu-agama.jpg","images/edu-agama.png","image/edu-agama.jpeg"]'
               alt="Pendidikan Sekolah Agama at Sekolah Agama Dato' Omar Yusuf"
               onclick="openLightbox(this)"
               onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%2318130c'/%3E%3Ctext x='320' y='175' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='26' font-style='italic'%3ESekolah Agama%3C/text%3E%3Ctext x='320' y='208' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='14'%3Eimages/edu-agama.jpg%3C/text%3E%3C/svg%3E&quot;)"
@@ -1504,11 +1366,9 @@
             </div>
           </article>
 
-          <!-- 5. Pra-sekolah SK Kampong Pasir -->
           <article class="gold-card float-card" style="padding:0; overflow:hidden; display:flex; flex-direction:column;">
             <img
               src="images/edu-prasekolah.jpg"
-              data-fallbacks='["image/edu-prasekolah.jpg","images/edu-prasekolah.png","image/edu-prasekolah.jpeg"]'
               alt="Pra-sekolah di SK Kampong Pasir"
               onclick="openLightbox(this)"
               onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%2318130c'/%3E%3Ctext x='320' y='175' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='26' font-style='italic'%3EPra-sekolah &bull; SKKP%3C/text%3E%3Ctext x='320' y='208' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='14'%3Eimages/edu-prasekolah.jpg%3C/text%3E%3C/svg%3E&quot;)"
@@ -1586,7 +1446,9 @@
         </div>
       </section>
 
-      <!-- ==================== 04. FAMILY ==================== -->
+      <!-- =================================================================
+           [KATEGORI 04: FAMILY — GAMBAR BERASINGAN SETIAP AHLI]
+           ================================================================= -->
       <section id="section-family" class="page-section float-section" aria-labelledby="familyHeading">
         <div class="section-header-block">
           <div class="eyebrow-label">04 &bull; A LITTLE ABOUT MY ROOTS</div>
@@ -1613,10 +1475,9 @@
             >
               <img
                 id="familyLandscapeImg"
-                src="images/family-landscape.jpg"
-                data-fallbacks='["images/family1.jpg","image/family-landscape.jpg","images/family-landscape.png"]'
-                onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1120' height='630' viewBox='0 0 1120 630'%3E%3Cdefs%3E%3ClinearGradient id='fg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23291f13'/%3E%3Cstop offset='100%25' stop-color='%230d0b08'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1120' height='630' fill='url(%23fg)'/%3E%3Crect x='28' y='28' width='1064' height='574' rx='18' fill='none' stroke='%23e5be7b' stroke-opacity='0.4'/%3E%3Ctext x='560' y='295' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='44' font-style='italic'%3EMy Greatest Support System%3C/text%3E%3Ctext x='560' y='350' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='20'%3Eimages/family-landscape.jpg%3C/text%3E%3C/svg%3E&quot;)"
-                alt="Family landscape portrait"
+                src="images/family-utama.jpg"
+                onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1120' height='630' viewBox='0 0 1120 630'%3E%3Cdefs%3E%3ClinearGradient id='fg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23291f13'/%3E%3Cstop offset='100%25' stop-color='%230d0b08'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1120' height='630' fill='url(%23fg)'/%3E%3Crect x='28' y='28' width='1064' height='574' rx='18' fill='none' stroke='%23e5be7b' stroke-opacity='0.4'/%3E%3Ctext x='560' y='295' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='44' font-style='italic'%3EMy Greatest Support System%3C/text%3E%3Ctext x='560' y='350' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='20'%3Eimages/family-utama.jpg%3C/text%3E%3C/svg%3E&quot;)"
+                alt="Family portrait"
               />
             </div>
           </div>
@@ -1630,12 +1491,11 @@
           <div class="family-members-grid">
             <div class="family-member-card float-card">
               <img
-                src="images/family-father-portrait.jpg"
-                data-fallbacks='["images/family-father.jpg","images/family2.jpg","image/family-father-portrait.jpg"]'
-                alt="Nasir bin Mat Janis — Father (Portrait)"
+                src="images/family-ayah.jpg"
+                alt="Nasir bin Mat Janis — Father"
                 onclick="openLightbox(this)"
                 class="float-img"
-                onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='450' height='600' viewBox='0 0 450 600'%3E%3Crect width='450' height='600' fill='%2318130c'/%3E%3Ctext x='225' y='275' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='26' font-style='italic'%3EFather (Portrait)%3C/text%3E%3Ctext x='225' y='312' text-anchor='middle' fill='%23f6f3ec' font-family='sans-serif' font-size='16'%3ENasir bin Mat Janis%3C/text%3E%3Ctext x='225' y='342' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='12'%3Eimages/family-father-portrait.jpg%3C/text%3E%3C/svg%3E&quot;)"
+                onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='450' height='600' viewBox='0 0 450 600'%3E%3Crect width='450' height='600' fill='%2318130c'/%3E%3Ctext x='225' y='275' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='26' font-style='italic'%3EFather%3C/text%3E%3Ctext x='225' y='312' text-anchor='middle' fill='%23f6f3ec' font-family='sans-serif' font-size='16'%3ENasir bin Mat Janis%3C/text%3E%3Ctext x='225' y='342' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='12'%3Eimages/family-ayah.jpg%3C/text%3E%3C/svg%3E&quot;)"
               />
               <div style="padding:14px;">
                 <div class="eyebrow-label" style="color:var(--gold-primary);">FATHER</div>
@@ -1646,12 +1506,11 @@
 
             <div class="family-member-card float-card">
               <img
-                src="images/family-mother-portrait.jpg"
-                data-fallbacks='["images/family-mother.jpg","images/family3.jpg","image/family-mother-portrait.jpg"]'
-                alt="Nasibah binti Ibrahim — Mother (Portrait)"
+                src="images/family-ibu.jpg"
+                alt="Nasibah binti Ibrahim — Mother"
                 onclick="openLightbox(this)"
                 class="float-img"
-                onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='450' height='600' viewBox='0 0 450 600'%3E%3Crect width='450' height='600' fill='%2318130c'/%3E%3Ctext x='225' y='275' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='26' font-style='italic'%3EMother (Portrait)%3C/text%3E%3Ctext x='225' y='312' text-anchor='middle' fill='%23f6f3ec' font-family='sans-serif' font-size='16'%3ENasibah binti Ibrahim%3C/text%3E%3Ctext x='225' y='342' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='12'%3Eimages/family-mother-portrait.jpg%3C/text%3E%3C/svg%3E&quot;)"
+                onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='450' height='600' viewBox='0 0 450 600'%3E%3Crect width='450' height='600' fill='%2318130c'/%3E%3Ctext x='225' y='275' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='26' font-style='italic'%3EMother%3C/text%3E%3Ctext x='225' y='312' text-anchor='middle' fill='%23f6f3ec' font-family='sans-serif' font-size='16'%3ENasibah binti Ibrahim%3C/text%3E%3Ctext x='225' y='342' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='12'%3Eimages/family-ibu.jpg%3C/text%3E%3C/svg%3E&quot;)"
               />
               <div style="padding:14px;">
                 <div class="eyebrow-label" style="color:var(--gold-primary);">MOTHER</div>
@@ -1662,12 +1521,11 @@
 
             <div class="family-member-card float-card">
               <img
-                src="images/family-fadhilah-portrait.jpg"
-                data-fallbacks='["images/family-fadhilah.jpg","images/family4.jpg","image/family-fadhilah-portrait.jpg"]'
-                alt="Fadhilah binti Nasir — Sister (Portrait)"
+                src="images/family-fadhilah.jpg"
+                alt="Fadhilah binti Nasir — Sister"
                 onclick="openLightbox(this)"
                 class="float-img"
-                onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='450' height='600' viewBox='0 0 450 600'%3E%3Crect width='450' height='600' fill='%2318130c'/%3E%3Ctext x='225' y='275' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='26' font-style='italic'%3ESister (Portrait)%3C/text%3E%3Ctext x='225' y='312' text-anchor='middle' fill='%23f6f3ec' font-family='sans-serif' font-size='16'%3EFadhilah binti Nasir%3C/text%3E%3Ctext x='225' y='342' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='12'%3Eimages/family-fadhilah-portrait.jpg%3C/text%3E%3C/svg%3E&quot;)"
+                onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='450' height='600' viewBox='0 0 450 600'%3E%3Crect width='450' height='600' fill='%2318130c'/%3E%3Ctext x='225' y='275' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='26' font-style='italic'%3ESister%3C/text%3E%3Ctext x='225' y='312' text-anchor='middle' fill='%23f6f3ec' font-family='sans-serif' font-size='16'%3EFadhilah binti Nasir%3C/text%3E%3Ctext x='225' y='342' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='12'%3Eimages/family-fadhilah.jpg%3C/text%3E%3C/svg%3E&quot;)"
               />
               <div style="padding:14px;">
                 <div class="eyebrow-label" style="color:var(--gold-primary);">SISTER</div>
@@ -1678,12 +1536,11 @@
 
             <div class="family-member-card float-card">
               <img
-                src="images/family-zulhilmi-portrait.jpg"
-                data-fallbacks='["images/family-zulhilmi.jpg","images/family5.jpg","image/family-zulhilmi-portrait.jpg"]'
-                alt="Zulhilmi bin Nasir — Brother (Portrait)"
+                src="images/family-zulhilmi.jpg"
+                alt="Zulhilmi bin Nasir — Brother"
                 onclick="openLightbox(this)"
                 class="float-img"
-                onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='450' height='600' viewBox='0 0 450 600'%3E%3Crect width='450' height='600' fill='%2318130c'/%3E%3Ctext x='225' y='275' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='26' font-style='italic'%3EBrother (Portrait)%3C/text%3E%3Ctext x='225' y='312' text-anchor='middle' fill='%23f6f3ec' font-family='sans-serif' font-size='16'%3EZulhilmi bin Nasir%3C/text%3E%3Ctext x='225' y='342' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='12'%3Eimages/family-zulhilmi-portrait.jpg%3C/text%3E%3C/svg%3E&quot;)"
+                onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='450' height='600' viewBox='0 0 450 600'%3E%3Crect width='450' height='600' fill='%2318130c'/%3E%3Ctext x='225' y='275' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='26' font-style='italic'%3EBrother%3C/text%3E%3Ctext x='225' y='312' text-anchor='middle' fill='%23f6f3ec' font-family='sans-serif' font-size='16'%3EZulhilmi bin Nasir%3C/text%3E%3Ctext x='225' y='342' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='12'%3Eimages/family-zulhilmi.jpg%3C/text%3E%3C/svg%3E&quot;)"
               />
               <div style="padding:14px;">
                 <div class="eyebrow-label" style="color:var(--gold-primary);">BROTHER</div>
@@ -1694,12 +1551,11 @@
 
             <div class="family-member-card float-card">
               <img
-                src="images/family-fathin-portrait.jpg"
-                data-fallbacks='["images/family-fathin.jpg","images/family6.jpg","image/family-fathin-portrait.jpg"]'
-                alt="Fathin Nabila binti Nasir — Sister (Portrait)"
+                src="images/family-fathin.jpg"
+                alt="Fathin Nabila binti Nasir — Sister"
                 onclick="openLightbox(this)"
                 class="float-img"
-                onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='450' height='600' viewBox='0 0 450 600'%3E%3Crect width='450' height='600' fill='%2318130c'/%3E%3Ctext x='225' y='275' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='26' font-style='italic'%3ESister (Portrait)%3C/text%3E%3Ctext x='225' y='312' text-anchor='middle' fill='%23f6f3ec' font-family='sans-serif' font-size='16'%3EFathin Nabila binti Nasir%3C/text%3E%3Ctext x='225' y='342' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='12'%3Eimages/family-fathin-portrait.jpg%3C/text%3E%3C/svg%3E&quot;)"
+                onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='450' height='600' viewBox='0 0 450 600'%3E%3Crect width='450' height='600' fill='%2318130c'/%3E%3Ctext x='225' y='275' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='26' font-style='italic'%3ESister%3C/text%3E%3Ctext x='225' y='312' text-anchor='middle' fill='%23f6f3ec' font-family='sans-serif' font-size='16'%3EFathin Nabila binti Nasir%3C/text%3E%3Ctext x='225' y='342' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='12'%3Eimages/family-fathin.jpg%3C/text%3E%3C/svg%3E&quot;)"
               />
               <div style="padding:14px;">
                 <div class="eyebrow-label" style="color:var(--gold-primary);">SISTER</div>
@@ -1710,12 +1566,11 @@
 
             <div class="family-member-card float-card">
               <img
-                src="images/family-nisa-portrait.jpg"
-                data-fallbacks='["images/nisa-portrait.jpg","images/family-nisa.jpg","images/family7.jpg"]'
-                alt="Nur Khairunnisa binti Nasir — Self (Portrait)"
+                src="images/family-nisa.jpg"
+                alt="Nur Khairunnisa binti Nasir — Self"
                 onclick="openLightbox(this)"
                 class="float-img"
-                onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='450' height='600' viewBox='0 0 450 600'%3E%3Crect width='450' height='600' fill='%2318130c'/%3E%3Ctext x='225' y='275' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='26' font-style='italic'%3ESelf (Portrait)%3C/text%3E%3Ctext x='225' y='312' text-anchor='middle' fill='%23f6f3ec' font-family='sans-serif' font-size='16'%3ENur Khairunnisa binti Nasir%3C/text%3E%3Ctext x='225' y='342' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='12'%3Eimages/family-nisa-portrait.jpg%3C/text%3E%3C/svg%3E&quot;)"
+                onerror="handleSmartImageError(this, &quot;data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='450' height='600' viewBox='0 0 450 600'%3E%3Crect width='450' height='600' fill='%2318130c'/%3E%3Ctext x='225' y='275' text-anchor='middle' fill='%23f3d59b' font-family='Georgia, serif' font-size='26' font-style='italic'%3ESelf%3C/text%3E%3Ctext x='225' y='312' text-anchor='middle' fill='%23f6f3ec' font-family='sans-serif' font-size='16'%3ENur Khairunnisa binti Nasir%3C/text%3E%3Ctext x='225' y='342' text-anchor='middle' fill='%23b7afa1' font-family='sans-serif' font-size='12'%3Eimages/family-nisa.jpg%3C/text%3E%3C/svg%3E&quot;)"
               />
               <div style="padding:14px;">
                 <div class="eyebrow-label" style="color:var(--gold-primary);">SELF</div>
@@ -1747,7 +1602,9 @@
         </div>
       </section>
 
-      <!-- ==================== 05. GALLERY ==================== -->
+      <!-- =================================================================
+           [KATEGORI 05: GALLERY]
+           ================================================================= -->
       <section id="section-gallery" class="page-section" aria-labelledby="galleryHeading">
         <div class="section-header-block">
           <div class="eyebrow-label">05 &bull; VISUAL ARCHIVE &amp; MEMORIES</div>
@@ -1760,15 +1617,15 @@
         </div>
 
         <div class="gallery-filters" role="group" aria-label="Gallery category filter">
-          <button type="button" class="filter-btn press-lift active" onclick="filterGallery('all', this)">All</button>
-          <button type="button" class="filter-btn press-lift" onclick="filterGallery('personal', this)">Personal</button>
-          <button type="button" class="filter-btn press-lift" onclick="filterGallery('family', this)">Family</button>
-          <button type="button" class="filter-btn press-lift" onclick="filterGallery('friends', this)">Friends</button>
-          <button type="button" class="filter-btn press-lift" onclick="filterGallery('diploma', this)">Diploma Friends</button>
-          <button type="button" class="filter-btn press-lift" onclick="filterGallery('work', this)">Work</button>
-          <button type="button" class="filter-btn press-lift" onclick="filterGallery('internship', this)">Internship</button>
-          <button type="button" class="filter-btn press-lift" onclick="filterGallery('srm', this)">SRM</button>
-          <button type="button" class="filter-btn press-lift" onclick="filterGallery('community', this)">Community &amp; SULAM</button>
+          <button type="button" class="filter-btn active" onclick="filterGallery('all', this)">All</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('personal', this)">Personal</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('family', this)">Family</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('friends', this)">Friends</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('diploma', this)">Diploma Friends</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('work', this)">Work</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('internship', this)">Internship</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('srm', this)">SRM</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('community', this)">Community &amp; SULAM</button>
         </div>
 
         <div class="gallery-grid" id="galleryCardsGrid"></div>
@@ -1780,7 +1637,7 @@
               Universiti Teknologi MARA (UiTM) Official Portal &mdash; <u>IMD318<sup>th</sup> Visual Archive</u>
             </p>
           </div>
-          <a href="https://uitm.edu.my" target="_blank" rel="noopener noreferrer" class="press-lift" style="display:inline-flex; align-items:center; gap:10px; padding:8px 12px; border-radius:12px; border:1px solid var(--border-gold); background:#0c0b09; color:var(--gold-highlight); text-decoration:none; font-size:0.8rem; font-weight:600;">
+          <a href="https://uitm.edu.my" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:10px; padding:8px 12px; border-radius:12px; border:1px solid var(--border-gold); background:#0c0b09; color:var(--gold-highlight); text-decoration:none; font-size:0.8rem; font-weight:600;">
             <span style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:rgba(229,190,123,0.15); font-family:var(--font-serif); font-style:italic;">UiTM</span>
             <span>Visit uitm.edu.my &rarr;</span>
           </a>
@@ -1788,6 +1645,9 @@
       </section>
     </main>
 
+    <!-- =====================================================================
+         [KATEGORI 06: LIGHTBOX, FOOTER & CONTACT MODAL]
+         ===================================================================== -->
     <div id="gallery-lightbox" onclick="closeLightbox()">
       <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Close enlarged gallery image">&times;</button>
       <img id="lightbox-image" src="" alt="Enlarged image" onclick="event.stopPropagation()" />
@@ -1824,12 +1684,13 @@
         <h2 id="modalTitleText" class="font-serif-editorial" style="font-size:1.75rem; margin:0;">Contact Nur Khairunnisa</h2>
         <button type="button" class="utility-btn" onclick="closeModal()">&times; Close</button>
       </div>
-      <div class="social-row-inline" style="margin-bottom:14px;">
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
         <a
           href="https://www.instagram.com/nrkrnnisa?cnvx=dDZ1a3ppZGY2ZzBv&utm_source=qr"
           target="_blank"
           rel="noopener noreferrer"
-          class="social-icon-btn press-lift"
+          class="btn-dark-secondary"
+          style="padding:7px 12px; font-size:0.78rem;"
         >
           <span>Instagram (@nrkrnnisa)</span>
         </a>
@@ -1837,7 +1698,8 @@
           href="https://www.tiktok.com/@nrkrnnisa?_r=1&_t=ZS-9BrRKAA39wy"
           target="_blank"
           rel="noopener noreferrer"
-          class="social-icon-btn press-lift"
+          class="btn-dark-secondary"
+          style="padding:7px 12px; font-size:0.78rem;"
         >
           <span>TikTok (@nrkrnnisa)</span>
         </a>
@@ -1856,14 +1718,17 @@
           <textarea id="senderMessage" rows="3" class="form-textarea" required placeholder="Write your message here..."></textarea>
         </label>
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn-dark-secondary press-lift" onclick="closeModal()">Cancel</button>
-          <button type="submit" class="btn-gold-primary press-lift">Send Note</button>
+          <button type="button" class="btn-dark-secondary" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn-gold-primary">Send Note</button>
         </div>
         <p id="modalFeedback" style="color:var(--gold-highlight); font-size:0.82rem; margin:12px 0 0;"></p>
       </form>
     </div>
   </div>
 
+  <!-- =====================================================================
+       [KATEGORI JAVASCRIPT: NAVIGATION, LIGHTBOX, MODAL & GALLERY]
+       ===================================================================== -->
   <script>
     (function () {
       let currentScale = 1;
@@ -2006,18 +1871,11 @@
       const sectionIds = ["section-home", "section-biodata", "section-experience", "section-education", "section-family", "section-gallery"];
 
       function replayHomeSlide() {
-        const leftCol = document.getElementById("homeLeftCol");
-        const rightCol = document.getElementById("homeRightCol");
-        if (leftCol) {
-          leftCol.classList.remove("home-slide-left");
-          void leftCol.offsetWidth;
-          leftCol.classList.add("home-slide-left");
-        }
-        if (rightCol) {
-          rightCol.classList.remove("home-slide-right");
-          void rightCol.offsetWidth;
-          rightCol.classList.add("home-slide-right");
-        }
+        const homeSec = document.getElementById("section-home");
+        if (!homeSec) return;
+        homeSec.classList.remove("home-slide-in");
+        void homeSec.offsetWidth;
+        homeSec.classList.add("home-slide-in");
       }
 
       window.switchSection = function (targetId, event) {
@@ -2054,6 +1912,7 @@
       if (initialActive) {
         requestAnimationFrame(function () {
           initialActive.classList.add("is-visible-anim");
+          if (initialActive.id === "section-home") replayHomeSlide();
         });
       }
 
@@ -2077,11 +1936,8 @@
             const baseName = cat.prefix + i;
             const filename = "images/" + baseName + ".jpg";
             const altSources = JSON.stringify([
-              "image/" + baseName + ".jpg",
               "images/" + baseName + ".png",
-              "image/" + baseName + ".png",
-              "images/" + baseName + ".jpeg",
-              "image/" + baseName + ".jpeg"
+              "images/" + baseName + ".jpeg"
             ]).replace(/"/g, "&quot;");
             const h = heights[(i + cat.count) % heights.length];
             const fallbackSvg =
