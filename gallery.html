@@ -1,4 +1,6 @@
-      <!-- ==================== 05. GALLERY ==================== -->
+      <!-- =================================================================
+           [KATEGORI 05: GALLERY]
+           ================================================================= -->
       <section id="section-gallery" class="page-section" aria-labelledby="galleryHeading">
         <div class="section-header-block">
           <div class="eyebrow-label">05 &bull; VISUAL ARCHIVE &amp; MEMORIES</div>
@@ -11,15 +13,15 @@
         </div>
 
         <div class="gallery-filters" role="group" aria-label="Gallery category filter">
-          <button type="button" class="filter-btn press-lift active" onclick="filterGallery('all', this)">All</button>
-          <button type="button" class="filter-btn press-lift" onclick="filterGallery('personal', this)">Personal</button>
-          <button type="button" class="filter-btn press-lift" onclick="filterGallery('family', this)">Family</button>
-          <button type="button" class="filter-btn press-lift" onclick="filterGallery('friends', this)">Friends</button>
-          <button type="button" class="filter-btn press-lift" onclick="filterGallery('diploma', this)">Diploma Friends</button>
-          <button type="button" class="filter-btn press-lift" onclick="filterGallery('work', this)">Work</button>
-          <button type="button" class="filter-btn press-lift" onclick="filterGallery('internship', this)">Internship</button>
-          <button type="button" class="filter-btn press-lift" onclick="filterGallery('srm', this)">SRM</button>
-          <button type="button" class="filter-btn press-lift" onclick="filterGallery('community', this)">Community &amp; SULAM</button>
+          <button type="button" class="filter-btn active" onclick="filterGallery('all', this)">All</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('personal', this)">Personal</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('family', this)">Family</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('friends', this)">Friends</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('diploma', this)">Diploma Friends</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('work', this)">Work</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('internship', this)">Internship</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('srm', this)">SRM</button>
+          <button type="button" class="filter-btn" onclick="filterGallery('community', this)">Community &amp; SULAM</button>
         </div>
 
         <div class="gallery-grid" id="galleryCardsGrid"></div>
@@ -31,7 +33,7 @@
               Universiti Teknologi MARA (UiTM) Official Portal &mdash; <u>IMD318<sup>th</sup> Visual Archive</u>
             </p>
           </div>
-          <a href="https://uitm.edu.my" target="_blank" rel="noopener noreferrer" class="press-lift" style="display:inline-flex; align-items:center; gap:10px; padding:8px 12px; border-radius:12px; border:1px solid var(--border-gold); background:#0c0b09; color:var(--gold-highlight); text-decoration:none; font-size:0.8rem; font-weight:600;">
+          <a href="https://uitm.edu.my" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:10px; padding:8px 12px; border-radius:12px; border:1px solid var(--border-gold); background:#0c0b09; color:var(--gold-highlight); text-decoration:none; font-size:0.8rem; font-weight:600;">
             <span style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:rgba(229,190,123,0.15); font-family:var(--font-serif); font-style:italic;">UiTM</span>
             <span>Visit uitm.edu.my &rarr;</span>
           </a>
@@ -39,6 +41,9 @@
       </section>
     </main>
 
+    <!-- =====================================================================
+         [KATEGORI 06: LIGHTBOX, FOOTER & CONTACT MODAL]
+         ===================================================================== -->
     <div id="gallery-lightbox" onclick="closeLightbox()">
       <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Close enlarged gallery image">&times;</button>
       <img id="lightbox-image" src="" alt="Enlarged image" onclick="event.stopPropagation()" />
@@ -75,12 +80,13 @@
         <h2 id="modalTitleText" class="font-serif-editorial" style="font-size:1.75rem; margin:0;">Contact Nur Khairunnisa</h2>
         <button type="button" class="utility-btn" onclick="closeModal()">&times; Close</button>
       </div>
-      <div class="social-row-inline" style="margin-bottom:14px;">
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
         <a
           href="https://www.instagram.com/nrkrnnisa?cnvx=dDZ1a3ppZGY2ZzBv&utm_source=qr"
           target="_blank"
           rel="noopener noreferrer"
-          class="social-icon-btn press-lift"
+          class="btn-dark-secondary"
+          style="padding:7px 12px; font-size:0.78rem;"
         >
           <span>Instagram (@nrkrnnisa)</span>
         </a>
@@ -88,7 +94,8 @@
           href="https://www.tiktok.com/@nrkrnnisa?_r=1&_t=ZS-9BrRKAA39wy"
           target="_blank"
           rel="noopener noreferrer"
-          class="social-icon-btn press-lift"
+          class="btn-dark-secondary"
+          style="padding:7px 12px; font-size:0.78rem;"
         >
           <span>TikTok (@nrkrnnisa)</span>
         </a>
@@ -107,14 +114,17 @@
           <textarea id="senderMessage" rows="3" class="form-textarea" required placeholder="Write your message here..."></textarea>
         </label>
         <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn-dark-secondary press-lift" onclick="closeModal()">Cancel</button>
-          <button type="submit" class="btn-gold-primary press-lift">Send Note</button>
+          <button type="button" class="btn-dark-secondary" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn-gold-primary">Send Note</button>
         </div>
         <p id="modalFeedback" style="color:var(--gold-highlight); font-size:0.82rem; margin:12px 0 0;"></p>
       </form>
     </div>
   </div>
 
+  <!-- =====================================================================
+       [KATEGORI JAVASCRIPT: NAVIGATION, LIGHTBOX, MODAL & GALLERY]
+       ===================================================================== -->
   <script>
     (function () {
       let currentScale = 1;
@@ -257,18 +267,11 @@
       const sectionIds = ["section-home", "section-biodata", "section-experience", "section-education", "section-family", "section-gallery"];
 
       function replayHomeSlide() {
-        const leftCol = document.getElementById("homeLeftCol");
-        const rightCol = document.getElementById("homeRightCol");
-        if (leftCol) {
-          leftCol.classList.remove("home-slide-left");
-          void leftCol.offsetWidth;
-          leftCol.classList.add("home-slide-left");
-        }
-        if (rightCol) {
-          rightCol.classList.remove("home-slide-right");
-          void rightCol.offsetWidth;
-          rightCol.classList.add("home-slide-right");
-        }
+        const homeSec = document.getElementById("section-home");
+        if (!homeSec) return;
+        homeSec.classList.remove("home-slide-in");
+        void homeSec.offsetWidth;
+        homeSec.classList.add("home-slide-in");
       }
 
       window.switchSection = function (targetId, event) {
@@ -305,6 +308,7 @@
       if (initialActive) {
         requestAnimationFrame(function () {
           initialActive.classList.add("is-visible-anim");
+          if (initialActive.id === "section-home") replayHomeSlide();
         });
       }
 
@@ -328,11 +332,8 @@
             const baseName = cat.prefix + i;
             const filename = "images/" + baseName + ".jpg";
             const altSources = JSON.stringify([
-              "image/" + baseName + ".jpg",
               "images/" + baseName + ".png",
-              "image/" + baseName + ".png",
-              "images/" + baseName + ".jpeg",
-              "image/" + baseName + ".jpeg"
+              "images/" + baseName + ".jpeg"
             ]).replace(/"/g, "&quot;");
             const h = heights[(i + cat.count) % heights.length];
             const fallbackSvg =
