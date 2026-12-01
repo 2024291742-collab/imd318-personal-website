@@ -254,18 +254,31 @@
 
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; display: inline-block; }
 
-    .mobile-nav-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+    .mobile-nav-strip {
+      position: relative;
+      z-index: 45;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
     @media (min-width: 840px) { .mobile-nav-strip { display: none; } }
 
     .mobile-nav-pill {
+      position: relative;
+      z-index: 46;
+      display: inline-flex;
+      align-items: center;
       background: rgba(18, 16, 13, 0.92);
       color: var(--text-secondary);
       border: 1px solid var(--border-gold);
       border-radius: var(--radius-pill);
-      padding: 5px 12px;
+      padding: 6px 12px;
       font-size: 0.75rem;
       text-decoration: none;
       cursor: pointer;
+      touch-action: manipulation;
       transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
     }
 
@@ -592,7 +605,7 @@
           <a href="#section-biodata" class="mobile-nav-pill" data-section="section-biodata" onclick="return switchSection('section-biodata', event)">Biodata</a>
           <a href="#section-experience" class="mobile-nav-pill" data-section="section-experience" onclick="return switchSection('section-experience', event)">Experience</a>
           <a href="#section-education" class="mobile-nav-pill" data-section="section-education" onclick="return switchSection('section-education', event)">Education</a>
-          <a href="#section-family" class="mobile-nav-pill" data-section="section-family', event)">Family</a>
+          <a href="#section-family" class="mobile-nav-pill" data-section="section-family" onclick="return switchSection('section-family', event)">Family</a>
           <a href="#section-gallery" class="mobile-nav-pill" data-section="section-gallery" onclick="return switchSection('section-gallery', event)">Gallery</a>
         </div>
       </header>
@@ -651,12 +664,13 @@
             <div class="hero-mini-meta">
               <span><strong>Programme:</strong> Diploma in Information Management</span>
               <span><strong>Campus:</strong> UiTM Segamat</span>
-              <span><strong>Created:</strong> 29 Nov 2026 &bull; <strong>Updated:</strong> <ins>30 Nov 2026</ins></span>
+              <span><strong>Created:</strong> 29 Nov 2026 &bull; <strong>Updated:</strong> <ins>01 Dec 2026</ins></span>
             </div>
 
             <div style="margin-top:10px; font-size:0.78rem; color:var(--text-secondary);">
               <strong>Quick Jump:</strong>
               <a href="#ownershipBannerSection" style="color:var(--gold-primary);">Ownership Statement</a> &bull;
+              <a href="family.html" style="color:var(--gold-primary);">Family Page</a> &bull;
               <a href="https://uitm.edu.my" target="_blank" rel="noopener noreferrer" style="color:var(--gold-primary);">UiTM Official Portal</a>
               <span>(<u>IMD318<sup>th</sup></u> &bull; H<sub>2</sub>O)</span>
             </div>
@@ -1142,9 +1156,12 @@
           <h2 id="familyHeading" class="section-title-serif">
             Family <span class="text-gold-italic">Overview</span>
           </h2>
-          <p style="color:var(--text-secondary); margin:0; max-width:740px;">
+          <p style="color:var(--text-secondary); margin:0 0 12px; max-width:740px;">
             Family is an important part of my life and my greatest source of support. I am grateful to be surrounded by family members who have shaped me into who I am today. Their encouragement, love and guidance motivate me to keep learning, growing and striving to achieve my goals.
           </p>
+          <a href="family.html" class="btn-dark-secondary" style="padding:7px 14px; font-size:0.78rem;">
+            Open Dedicated Family Page (family.html) &rarr;
+          </a>
         </div>
 
         <div class="family-frames-card">
@@ -1258,6 +1275,7 @@
           <a href="#section-experience" onclick="return switchSection('section-experience', event)">Experience</a>
           <a href="#section-education" onclick="return switchSection('section-education', event)">Education</a>
           <a href="#section-family" onclick="return switchSection('section-family', event)">Family</a>
+          <a href="family.html">Family Page</a>
           <a href="#section-gallery" onclick="return switchSection('section-gallery', event)">Gallery</a>
         </div>
       </div>
