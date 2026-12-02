@@ -927,3 +927,35 @@ body {
   left: 50%;
   transform: translateX(-50%);
 }
+.moving-ticker-wrap {
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+
+.top-utility-strip {
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+
+.header-wrap {
+  padding-top: 6px;
+  padding-bottom: 4px;
+}
+
+.mobile-nav-strip {
+  margin-top: 6px;
+}
+
+.main-container {
+  padding-top: 4px;
+}
+
+.page-section,
+.page-section.is-active-section {
+  padding-top: 4px;
+  margin-top: 0;
+}
+
+.hero-grid {
+  padding-top: 0;
+}
