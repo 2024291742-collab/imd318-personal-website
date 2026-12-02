@@ -909,3 +909,21 @@ table.imd-table tr:last-child td { border-bottom: none; }
 .moving-ticker-wrap {
   max-width: 100%;
 }
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.main-container,
+.site-shell,
+.moving-ticker-wrap,
+.moving-ticker-bar {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.floating-metrics-card {
+  left: 50%;
+  transform: translateX(-50%);
+}
